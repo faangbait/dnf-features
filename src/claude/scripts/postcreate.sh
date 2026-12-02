@@ -44,3 +44,39 @@ for plugin in ${PLUGINS:-}; do
     claude plugin install "${plugin}" --scope "${PLUGINSCOPE:-local}" \
         || log "Could not install plugin ${plugin}; continuing."
 done
+
+# Shared agent skills. Other features and the image drop skill directories in
+# /usr/local/share/agent-skills/<dir>; expose each to Claude Code as a managed
+# skill by symlinking it into /etc/claude-code/.claude/skills/<dir>. This runs
+# here rather than at build time because those directories may be added by
+# features that install after this one, or mounted at container start. It is
+# best-effort: /etc needs root, and a skill that cannot be linked is logged and
+# skipped rather than failing container creation.
+skills_src=/usr/local/share/agent-skills
+skills_dst=/etc/claude-code/.claude/skills
+
+if [ -d "${skills_src}" ]; then
+    as_root=""
+    [ "$(id -u)" = "0" ] || as_root="sudo"
+
+    ${as_root} mkdir -p "${skills_dst}" \
+        || log "Could not create ${skills_dst}; skipping agent skills."
+
+    if [ -d "${skills_dst}" ]; then
+        for skill in "${skills_src}"/*/; do
+            [ -d "${skill}" ] || continue
+            name="$(basename "${skill}")"
+            target="${skills_dst}/${name}"
+
+            # Never clobber a real skill; only refresh our own symlinks.
+            if [ -e "${target}" ] && [ ! -L "${target}" ]; then
+                log "${target} exists and is not a symlink; leaving it."
+                continue
+            fi
+
+            log "Linking agent skill: ${name}"
+            ${as_root} ln -sfn "${skills_src}/${name}" "${target}" \
+                || log "Could not link skill ${name}; continuing."
+        done
+    fi
+fi
