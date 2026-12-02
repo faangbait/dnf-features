@@ -30,6 +30,7 @@ jobs:
           - codex
           - docker-in-docker
           - docker-outside-of-docker
+          - faangbait-skills
           - gemini
           - grok
           - kubectl-helm-minikube
