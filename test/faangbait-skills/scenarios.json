@@ -1,0 +1,22 @@
+{
+    "ubi10-dnf": {
+        "image": "registry.access.redhat.com/ubi10/ubi:latest",
+        "features": {
+            "faangbait-skills": {}
+        }
+    },
+    "ubi10-microdnf": {
+        "image": "registry.access.redhat.com/ubi10/ubi-minimal:latest",
+        "features": {
+            "faangbait-skills": {}
+        }
+    },
+    "ubi10-selected": {
+        "image": "registry.access.redhat.com/ubi10/ubi:latest",
+        "features": {
+            "faangbait-skills": {
+                "skills": "ssml intree-memory@0.2.0"
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+## How skills reach your agents
+
+This Feature only installs skills. It downloads them from the
+[`faangbait/agent-skills`](https://github.com/faangbait/agent-skills) GitHub
+releases into `/usr/local/share/agent-skills/<skill>/`. The `claude`, `codex`,
+`grok`, and `opencode` Features each expose that directory to their agent when
+the container is created, so the order the Features are listed in does not
+matter.
+
+## Choosing skills
+
+```jsonc
+"ghcr.io/faangbait/dnf-features/faangbait-skills:1": {
+    "skills": "intree-memory@0.2.0 write-like-sage"
+}
+```
+
+- Empty (the default) or `all` installs every skill that has a release.
+- `name` resolves to that skill's highest released semantic version at build
+  time. The result is baked into the image layer, so it does not move on later
+  rebuilds of the same layer.
+- `name@X.Y.Z` pins an exact release.
+- `all` cannot be combined with names, and an unknown skill or version fails
+  the build instead of being skipped.
+
+## Never install `oci-env`
+
+`oci-env` is baked into the base image and must **never** be installed through
+this Feature. `all` skips it, and naming it (`oci-env` or `oci-env@X.Y.Z`)
+fails the build.
+
+## Integrity
+
+Each archive is verified against the SHA-256 digest GitHub publishes for the
+release asset, and its entries must all sit under `<skill>/` before anything
+is extracted. Releases are discovered through the unauthenticated GitHub API
+(one to a few requests per build, against a limit of 60 per hour per IP).
+
+## Skills with side effects
+
+Installing `all` includes `human-in-the-loop-runbook`, whose bundled script
+pages an external escalation endpoint with `curl` when an agent is stuck.
+List skills explicitly if that is not wanted.

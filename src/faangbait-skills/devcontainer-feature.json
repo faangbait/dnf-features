@@ -1,0 +1,21 @@
+{
+    "id": "faangbait-skills",
+    "version": "1.0.0",
+    "name": "faangbait agent skills (RHEL)",
+    "description": "Installs skills from faangbait/agent-skills into /usr/local/share/agent-skills, where the claude, codex, grok, and opencode Features pick them up.",
+    "documentationURL": "https://github.com/faangbait/dnf-features/tree/main/src/faangbait-skills",
+    "options": {
+        "skills": {
+            "type": "string",
+            "proposals": [
+                "",
+                "intree-memory write-like-sage"
+            ],
+            "default": "",
+            "description": "Space-separated skills to install, each optionally pinned as name@version (e.g. 'intree-memory@0.2.0'). Leave empty or set 'all' to install every skill that has a published release. Unpinned skills resolve to their newest release at install time and stay at that version on later rebuilds of the same layer."
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils"
+    ]
+}
