@@ -36,3 +36,55 @@ for plugin in ${PLUGINS:-}; do
     opencode plugin "${plugin}" --global </dev/null \
         || log "Could not install plugin ${plugin}; continuing."
 done
+
+# Shared agent skills. Other features and the image drop skill directories in
+# /usr/local/share/agent-skills/<dir>; expose each to opencode by symlinking it
+# into /etc/opencode/skills/<dir>. This runs here rather than at build time
+# because those directories may be added by features that install after this
+# one, or mounted at container start. It is best-effort: /etc needs root, and a
+# skill that cannot be linked is logged and skipped rather than failing
+# container creation.
+skills_src=/usr/local/share/agent-skills
+skills_dst=/etc/opencode/skills
+
+as_root=""
+[ "$(id -u)" = "0" ] || as_root="sudo"
+
+if [ -d "${skills_src}" ]; then
+    ${as_root} mkdir -p "${skills_dst}" \
+        || log "Could not create ${skills_dst}; skipping agent skills."
+
+    if [ -d "${skills_dst}" ]; then
+        for skill in "${skills_src}"/*/; do
+            [ -d "${skill}" ] || continue
+            name="$(basename "${skill}")"
+            target="${skills_dst}/${name}"
+
+            # Never clobber a real skill; only refresh our own symlinks.
+            if [ -e "${target}" ] && [ ! -L "${target}" ]; then
+                log "${target} exists and is not a symlink; leaving it."
+                continue
+            fi
+
+            log "Linking agent skill: ${name}"
+            ${as_root} ln -sfn "${skills_src}/${name}" "${target}" \
+                || log "Could not link skill ${name}; continuing."
+        done
+    fi
+fi
+
+# Shared instructions. Expose the common AGENTS.md at /etc/opencode/AGENTS.md.
+# Best-effort and non-clobbering, like the skills above.
+agents_src=/usr/local/share/agentsmd/AGENTS.md
+agents_dst=/etc/opencode/AGENTS.md
+
+if [ -f "${agents_src}" ]; then
+    if [ -e "${agents_dst}" ] && [ ! -L "${agents_dst}" ]; then
+        log "${agents_dst} exists and is not a symlink; leaving it."
+    else
+        log "Linking ${agents_src} to ${agents_dst}"
+        { ${as_root} mkdir -p "$(dirname "${agents_dst}")" \
+            && ${as_root} ln -sfn "${agents_src}" "${agents_dst}"; } \
+            || log "Could not link ${agents_dst}; continuing."
+    fi
+fi
