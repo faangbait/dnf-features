@@ -80,3 +80,22 @@ if [ -d "${skills_src}" ]; then
         done
     fi
 fi
+
+# Shared instructions. Expose the common AGENTS.md as Claude Code's managed
+# CLAUDE.md. Best-effort and non-clobbering, like the skills above.
+agents_src=/usr/local/share/agentsmd/AGENTS.md
+agents_dst=/etc/claude-code/CLAUDE.md
+
+if [ -f "${agents_src}" ]; then
+    as_root=""
+    [ "$(id -u)" = "0" ] || as_root="sudo"
+
+    if [ -e "${agents_dst}" ] && [ ! -L "${agents_dst}" ]; then
+        log "${agents_dst} exists and is not a symlink; leaving it."
+    else
+        log "Linking ${agents_src} to ${agents_dst}"
+        { ${as_root} mkdir -p "$(dirname "${agents_dst}")" \
+            && ${as_root} ln -sfn "${agents_src}" "${agents_dst}"; } \
+            || log "Could not link ${agents_dst}; continuing."
+    fi
+fi
