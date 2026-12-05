@@ -10,4 +10,7 @@ check "bash completion is installed" test -f /etc/bash_completion.d/aws
 check "zsh completion is installed" test -f /usr/local/share/zsh/site-functions/_aws
 check "Session Manager plugin is installed" test -x /usr/local/bin/session-manager-plugin
 
+check "~/.aws links to the config volume" sh -c 'test "$(readlink "$HOME/.aws")" = /var/lib/dnf-features/aws-cli'
+check "~/.aws is writable" sh -c 'touch "$HOME/.aws/.write-test" && rm "$HOME/.aws/.write-test"'
+
 reportResults
