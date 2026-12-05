@@ -18,6 +18,7 @@ check "docker CLI is installed" docker --version
 check "buildx is installed" docker buildx version
 check "compose plugin is installed" docker compose version
 check "rootless daemon is reachable" sh -c 'docker info || { echo "--- rootless daemon log ---" >&2; tail -n 200 /tmp/secure-containers-dockerd.log >&2 || true; exit 1; }'
+check "daemon stores data on the volume" sh -c 'test "$(docker info --format "{{.DockerRootDir}}")" = /var/lib/dnf-features/secure-containers && grep -q " /var/lib/dnf-features/secure-containers " /proc/mounts'
 check "daemon reports rootless security mode" sh -c "docker info --format '{{json .SecurityOptions}}' | grep -q rootless"
 check "nftables firewall backend is active" sh -c "docker info --format '{{.FirewallBackend}}' | grep -q nftables"
 check "Docker endpoint is internal" sh -c 'test "${DOCKER_HOST}" = unix:///run/secure-containers/docker.sock'
