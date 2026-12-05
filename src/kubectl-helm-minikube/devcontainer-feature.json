@@ -52,9 +52,9 @@
     },
     "mounts": [
         {
-            "source": "minikube-config",
-            "target": "/home/vscode/.minikube",
-            "type": "volume"
+            "type": "volume",
+            "source": "vsc-features-${devcontainerId}-minikube-config",
+            "target": "/var/lib/dnf-features/minikube"
         }
     ],
     "customizations": {
@@ -68,7 +68,10 @@
             }
         }
     },
-    "postCreateCommand": "/usr/local/share/sync-local-kubeconfig.sh",
+    "postCreateCommand": {
+        "sync-local-kubeconfig": "/usr/local/share/sync-local-kubeconfig.sh",
+        "mount-minikube-volume": "/usr/local/lib/dnf-features/minikube/postcreate.sh"
+    },
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils"
     ]

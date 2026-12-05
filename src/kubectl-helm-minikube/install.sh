@@ -212,10 +212,24 @@ if [ "${MINIKUBE_VERSION}" != "none" ]; then
     curl -fsSL "${MINIKUBE_URL}" -o "${MINIKUBE_BINARY}"
     checksum_file "${MINIKUBE_BINARY}" "${MINIKUBE_URL}.sha256"
     install -m 0755 "${MINIKUBE_BINARY}" /usr/local/bin/minikube
-    mkdir -p "${USER_HOME}/.minikube"
-    chown -R "${USERNAME}" "${USER_HOME}/.minikube"
-    chmod u+rwx "${USER_HOME}/.minikube"
 fi
+
+# "mounts" cannot refer to the remote user's home, so the config volume mounts at
+# a fixed path and ~/.minikube links to it. The mount applies whatever the options
+# are, so this runs even when Minikube is omitted.
+CONFIG_DIR=/var/lib/dnf-features/minikube
+mkdir -p "${CONFIG_DIR}" "${USER_HOME}"
+
+# Keep anything the base image already has.
+if [ -d "${USER_HOME}/.minikube" ] && [ ! -L "${USER_HOME}/.minikube" ]; then
+    cp -a "${USER_HOME}/.minikube/." "${CONFIG_DIR}/"
+    rm -rf "${USER_HOME}/.minikube"
+fi
+ln -sfn "${CONFIG_DIR}" "${USER_HOME}/.minikube"
+
+chown -R "${USERNAME}:$(id -g "${USERNAME}")" "${CONFIG_DIR}"
+chown -h "${USERNAME}:$(id -g "${USERNAME}")" "${USER_HOME}/.minikube"
+chmod u+rwx "${CONFIG_DIR}"
 
 if [ "${CALICOCTL_VERSION}" != "none" ]; then
     CALICOCTL_VERSION="$(resolve_release_version "Calicoctl" "projectcalico/calico" "${CALICOCTL_VERSION}")"
@@ -230,6 +244,8 @@ if [ "${CALICOCTL_VERSION}" != "none" ]; then
 fi
 
 install -m 0755 "${FEATURE_DIR}/sync-local-kubeconfig.sh" /usr/local/share/sync-local-kubeconfig.sh
+install -D -m 0755 "${FEATURE_DIR}/scripts/postcreate.sh" \
+    /usr/local/lib/dnf-features/minikube/postcreate.sh
 
 "${PACKAGE_MANAGER}" clean all >/dev/null 2>&1 || true
 rm -rf /var/cache/dnf /var/cache/yum
