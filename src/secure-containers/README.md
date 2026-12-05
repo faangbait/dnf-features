@@ -33,7 +33,7 @@ Runs a dedicated rootless Docker daemon inside the dev container without mountin
 
 This Feature starts a dedicated Docker daemon as the selected non-root user inside the dev container. The Docker CLI connects to its internal Unix socket at `/run/secure-containers/docker.sock`. It does not connect to a daemon on the physical host, mount `/var/run/docker.sock` from outside the dev container, or use SSH.
 
-The daemon uses RootlessKit and `slirp4netns`. Its child containers run in subordinate user and group ID ranges assigned to the daemon user. When the configured dev-container user is root, the Feature creates a dedicated `securecontainers` user for the daemon. Docker data is retained in a named volume mounted at `/var/lib/secure-containers`.
+The daemon uses RootlessKit and `slirp4netns`. Its child containers run in subordinate user and group ID ranges assigned to the daemon user. When the configured dev-container user is root, the Feature creates a dedicated `securecontainers` user for the daemon. Docker data is retained in a named volume mounted at `/var/lib/dnf-features/secure-containers`.
 
 The daemon user's UID, GID, and home directory are resolved at container startup rather than image build time. This is required because Dev Container tooling can remap the remote user's UID to match the host. For non-root container users, the Feature installs a narrowly scoped `sudoers` rule that permits only the fixed runtime-preparation operation: creating the private TUN node and setting ownership on the daemon's runtime and data paths. The normal container command and daemon still run as the selected non-root user.
 
