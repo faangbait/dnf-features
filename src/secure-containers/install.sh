@@ -284,7 +284,7 @@ ROOTLESS_HOME="\$(getent passwd "\${ROOTLESS_USER}" | cut -d: -f6)"
     exit 1
 }
 RUNTIME_DIR="/run/user/\${ROOTLESS_UID}"
-DATA_ROOT="/var/lib/secure-containers"
+DATA_ROOT="/var/lib/dnf-features/secure-containers"
 SOCKET="\${RUNTIME_DIR}/docker.sock"
 PUBLIC_SOCKET="/run/secure-containers/docker.sock"
 LOG_FILE="/tmp/secure-containers-dockerd.log"

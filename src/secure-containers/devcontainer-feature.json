@@ -67,7 +67,7 @@
     "mounts": [
         {
             "source": "secure-containers-data-${devcontainerId}",
-            "target": "/var/lib/secure-containers",
+            "target": "/var/lib/dnf-features/secure-containers",
             "type": "volume"
         }
     ],
