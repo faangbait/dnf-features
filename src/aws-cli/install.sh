@@ -251,6 +251,30 @@ install_session_manager_plugin() {
     rm -rf "${extractDir}" "${pluginRpm}"
 }
 
+# "mounts" cannot refer to the remote user's home, so the config volume mounts at
+# a fixed path and ~/.aws links to it.
+link_config_volume() {
+    local configDir=/var/lib/dnf-features/aws-cli
+    local user=${_REMOTE_USER:-root}
+    local userHome=${_REMOTE_USER_HOME:-/root}
+
+    mkdir -p "${configDir}" "${userHome}"
+
+    # Keep any config the base image already has; an empty volume is seeded from it.
+    if [ -d "${userHome}/.aws" ] && [ ! -L "${userHome}/.aws" ]; then
+        cp -a "${userHome}/.aws/." "${configDir}/"
+        rm -rf "${userHome}/.aws"
+    fi
+    ln -sfn "${configDir}" "${userHome}/.aws"
+
+    chown -R "${user}:$(id -g "${user}")" "${configDir}"
+    chown -h "${user}:$(id -g "${user}")" "${userHome}/.aws"
+    chmod 0700 "${configDir}"
+
+    command install -D -m 0755 ./scripts/postcreate.sh \
+        /usr/local/lib/dnf-features/aws-cli/postcreate.sh
+}
+
 echo "(*) Installing AWS CLI..."
 
 install
@@ -259,5 +283,7 @@ if [ "${SESSIONMAN}" = "true" ]; then
     echo "(*) Installing AWS Session Manager plugin..."
     install_session_manager_plugin
 fi
+
+link_config_volume
 
 echo "Done!"

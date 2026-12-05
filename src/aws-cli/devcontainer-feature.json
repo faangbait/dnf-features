@@ -24,7 +24,15 @@
             "description": "Install the AWS Session Manager plugin."
         }
     },
+    "mounts": [
+        {
+            "type": "volume",
+            "source": "vsc-features-${devcontainerId}-awscli-config",
+            "target": "/var/lib/dnf-features/aws-cli"
+        }
+    ],
     "customizations": {},
+    "postCreateCommand": "/usr/local/lib/dnf-features/aws-cli/postcreate.sh",
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils"
     ]
