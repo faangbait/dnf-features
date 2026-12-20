@@ -31,7 +31,7 @@
                 "user"
             ],
             "default": "local",
-            "description": "Claude Code scope to install plugins into. 'local' records enablement in the workspace's .claude/settings.local.json, so containers that share a config volume (e.g. /var/llms) do not inherit each other's plugins. 'user' writes enablement into the shared config directory and crosses over between those containers; 'project' writes to the workspace's .claude/settings.json. Marketplaces are always added at user scope."
+            "description": "Claude Code scope to install plugins into. 'local' records enablement in the workspace's .claude/settings.local.json, so containers that share a config volume (e.g. /var/llms) do not inherit each other's plugins. The plugin registry and cache are also per-container (see CLAUDE_CODE_PLUGIN_CACHE_DIR), so installs never add records to the shared config directory. 'user' writes enablement into the shared config directory and crosses over between those containers; 'project' writes to the workspace's .claude/settings.json. Marketplaces are always added at user scope."
         }
     },
     "mounts": [
@@ -39,8 +39,16 @@
             "type": "volume",
             "source": "claude-workspace-${devcontainerId}",
             "target": "${containerWorkspaceFolder}/.claude"
+        },
+        {
+            "type": "volume",
+            "source": "vsc-features-${devcontainerId}-claude-plugins",
+            "target": "/var/lib/dnf-features/claude"
         }
     ],
+    "containerEnv": {
+        "CLAUDE_CODE_PLUGIN_CACHE_DIR": "/var/lib/dnf-features/claude"
+    },
     "customizations": {},
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils"

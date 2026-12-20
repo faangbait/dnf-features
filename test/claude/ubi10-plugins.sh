@@ -13,6 +13,8 @@ check "pluginMarketplaces option is persisted for postCreate" grep -qxF "PLUGINM
 check "plugins option is persisted for postCreate" grep -qxF "PLUGINS=chrome-devtools-mcp@claude-plugins-official" /usr/local/lib/dnf-features/claude/options.env
 check "pluginScope defaults to local and is persisted for postCreate" grep -qxF "PLUGINSCOPE=local" /usr/local/lib/dnf-features/claude/options.env
 check "workspace .claude is a mounted volume" sh -c "awk '\$2 ~ /\\/\\.claude\$/ {found=1} END {exit !found}' /proc/mounts"
+check "plugin registry dir env var is set" sh -c 'test -n "$CLAUDE_CODE_PLUGIN_CACHE_DIR"'
+check "plugin registry dir is a mounted volume outside the workspace" sh -c 'grep -qF " $CLAUDE_CODE_PLUGIN_CACHE_DIR " /proc/mounts'
 check "Claude Code CLI is installed" sh -c "command -v claude"
 check "Claude Code CLI runs" claude --version
 
