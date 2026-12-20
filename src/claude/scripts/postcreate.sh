@@ -27,6 +27,19 @@ if [ -d "${workspace_claude}" ] && [ "$(stat -c %u "${workspace_claude}")" != "$
         || log "Could not take ownership of ${workspace_claude}; continuing."
 fi
 
+# The plugin registry (installed_plugins.json), marketplaces and cache live on a
+# per-container volume, located by CLAUDE_CODE_PLUGIN_CACHE_DIR (set through the
+# feature's containerEnv). Without it a "local" install would append a
+# projectPath record to the registry in the shared config directory for every
+# container. Claim the volume if its ownership differs from ours.
+plugins_dir="${CLAUDE_CODE_PLUGIN_CACHE_DIR:-}"
+if [ -z "${plugins_dir}" ]; then
+    log "CLAUDE_CODE_PLUGIN_CACHE_DIR is not set; plugins will use the shared config directory."
+elif [ -d "${plugins_dir}" ] && [ "$(stat -c %u "${plugins_dir}")" != "$(id -u)" ]; then
+    sudo chown "$(id -u):$(id -g)" "${plugins_dir}" \
+        || log "Could not take ownership of ${plugins_dir}; continuing."
+fi
+
 # Both loops are best-effort. Adding a marketplace and installing a plugin
 # need network, and may need credentials, neither of which is guaranteed at
 # container creation; a transient failure must not fail the create.

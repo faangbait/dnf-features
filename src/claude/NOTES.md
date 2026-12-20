@@ -6,6 +6,21 @@ dev container and is not shared with any other. With the default
 `pluginScope` of `local`, plugin enablement is written there rather than into
 the host project or into a config volume shared between containers.
 
+## Plugin registry and cache
+
+`CLAUDE_CODE_PLUGIN_CACHE_DIR` points at
+`/var/lib/dnf-features/claude`, backed by a per-dev-container
+`vsc-features-<devcontainerId>-claude-plugins` volume. Despite the name, Claude Code
+treats it as the whole plugins root: `installed_plugins.json`, `known_marketplaces.json`,
+`marketplaces/` and `cache/` all live there.
+
+Enablement alone is not enough to isolate containers. `local`-scope installs also append a
+`projectPath` record to `installed_plugins.json`, which otherwise sits in the shared config
+directory (e.g. `/var/llms/claude/plugins`) and accumulates one record per workspace path.
+Keeping the registry on its own volume stops that, at the cost of each container downloading
+its own marketplaces and plugins once (they persist across rebuilds). The volume is mounted
+outside `${containerWorkspaceFolder}`, which is the project's git repository.
+
 ## Agent skills
 
 On container creation, each directory in `/usr/local/share/agent-skills/` is
