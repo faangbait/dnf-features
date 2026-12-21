@@ -43,15 +43,18 @@ fi
 # Both loops are best-effort. Adding a marketplace and installing a plugin
 # need network, and may need credentials, neither of which is guaranteed at
 # container creation; a transient failure must not fail the create.
+#
+# Both use the same scope. The marketplace clone is per-container regardless, but
+# --scope decides where the declaration is written; at user scope it would land in
+# the config directory that containers sharing a volume (/var/llms) all read.
 for marketplace in ${PLUGINMARKETPLACES:-}; do
     log "Adding Claude Code plugin marketplace: ${marketplace}"
-    claude plugin marketplace add "${marketplace}" --scope user \
+    claude plugin marketplace add "${marketplace}" --scope "${PLUGINSCOPE:-local}" \
         || log "Could not add marketplace ${marketplace}; continuing."
 done
 
 # Plugins default to local scope: user scope writes enablement into the config
-# directory, which containers sharing a volume (/var/llms) all read. Marketplaces
-# stay at user scope; they are catalogs, not enablement.
+# directory, which containers sharing a volume (/var/llms) all read.
 for plugin in ${PLUGINS:-}; do
     log "Installing Claude Code plugin: ${plugin}"
     claude plugin install "${plugin}" --scope "${PLUGINSCOPE:-local}" \
