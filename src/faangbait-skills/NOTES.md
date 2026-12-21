@@ -36,6 +36,13 @@ release asset, and its entries must all sit under `<skill>/` before anything
 is extracted. Releases are discovered through the unauthenticated GitHub API
 (one to a few requests per build, against a limit of 60 per hour per IP).
 
+Shared IPs such as CI runners can exhaust that limit. When the API call fails,
+the install logs a warning and falls back to listing the repository's tags
+over git's HTTP protocol and downloading from the release URLs, neither of
+which is rate limited. That path has no digest to check, so the checksum step
+is skipped (the archive-path check still applies). Builds that must never skip
+verification should pin versions and run where the API is reachable.
+
 ## Skills with side effects
 
 Installing `all` includes `human-in-the-loop-runbook`, whose bundled script
