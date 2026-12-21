@@ -1,6 +1,6 @@
 {
     "id": "kubectl-helm-minikube",
-    "version": "1.1.2",
+    "version": "1.1.3",
     "name": "Kubectl, Helm, Minikube, and Calicoctl (RHEL)",
     "description": "Installs kubectl, Helm, Calicoctl, and optionally Minikube from their official release artifacts on RHEL-compatible images.",
     "documentationURL": "https://github.com/faangbait/dnf-features/tree/main/src/kubectl-helm-minikube",

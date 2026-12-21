@@ -1,6 +1,6 @@
 {
     "id": "faangbait-skills",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "faangbait agent skills (RHEL)",
     "description": "Installs skills from faangbait/agent-skills into /usr/local/share/agent-skills, where the claude, codex, grok, and opencode Features pick them up.",
     "documentationURL": "https://github.com/faangbait/dnf-features/tree/main/src/faangbait-skills",
