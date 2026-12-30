@@ -8,25 +8,25 @@
         "terraform": {
             "type": "string",
             "proposals": [
-                "1.15.8"
+                "1.17.3"
             ],
-            "default": "1.15.8",
+            "default": "1.17.3",
             "description": "Terraform CLI version to install."
         },
         "tflint": {
             "type": "string",
             "proposals": [
-                "0.64.0"
+                "0.66.0"
             ],
-            "default": "0.64.0",
+            "default": "0.66.0",
             "description": "TFLint version to install."
         },
         "mcpServer": {
             "type": "string",
             "proposals": [
-                "1.1.0"
+                "1.4.1"
             ],
-            "default": "1.1.0",
+            "default": "1.4.1",
             "description": "Terraform MCP Server version to install."
         }
     },

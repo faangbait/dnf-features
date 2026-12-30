@@ -82,16 +82,16 @@ Installs the GitHub CLI (`gh`) from its official release archive, verified with 
 
 ## Terraform tooling
 
-Installs Terraform 1.15.8, TFLint 0.64.0, and Terraform MCP Server 1.1.0 by default. Override them with the `terraform`, `tflint`, and `mcpServer` Feature options.
+Installs Terraform 1.17.3, TFLint 0.66.0, and Terraform MCP Server 1.4.1 by default. Override them with the `terraform`, `tflint`, and `mcpServer` Feature options.
 
 ```jsonc
 {
     "image": "registry.access.redhat.com/ubi10/ubi-minimal:latest",
     "features": {
         "ghcr.io/faangbait/dnf-features/terraform:1": {
-            "terraform": "1.15.8",
-            "tflint": "0.64.0",
-            "mcpServer": "1.1.0"
+            "terraform": "1.17.3",
+            "tflint": "0.66.0",
+            "mcpServer": "1.4.1"
         }
     }
 }
