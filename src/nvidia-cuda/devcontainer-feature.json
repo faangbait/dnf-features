@@ -1,0 +1,64 @@
+{
+    "id": "nvidia-cuda",
+    "version": "1.0.0",
+    "name": "NVIDIA CUDA (RHEL)",
+    "description": "Installs shared libraries for NVIDIA CUDA from NVIDIA's RHEL 10 package repository.",
+    "documentationURL": "https://github.com/faangbait/dnf-features/tree/main/src/nvidia-cuda",
+    "options": {
+        "installCudnn": {
+            "type": "boolean",
+            "default": false,
+            "description": "Additionally install CUDA Deep Neural Network (cuDNN) shared library"
+        },
+        "installCudnnDev": {
+            "type": "boolean",
+            "default": false,
+            "description": "Additionally install CUDA Deep Neural Network (cuDNN) development libraries and headers"
+        },
+        "installNvtx": {
+            "type": "boolean",
+            "default": false,
+            "description": "Additionally install NVIDIA Tools Extension (NVTX)"
+        },
+        "installToolkit": {
+            "type": "boolean",
+            "default": false,
+            "description": "Additionally install NVIDIA CUDA Toolkit"
+        },
+        "cudaVersion": {
+            "type": "string",
+            "proposals": [
+                "13.5",
+                "13.4",
+                "13.3",
+                "13.2",
+                "13.1",
+                "13.0"
+            ],
+            "default": "13.5",
+            "description": "Version of CUDA to install"
+        },
+        "cudnnVersion": {
+            "type": "string",
+            "proposals": [
+                "automatic"
+            ],
+            "default": "automatic",
+            "description": "Version of cuDNN to install (automatic, or a full cuDNN 9 version such as 9.29.0.40)"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "github.copilot.chat.codeGeneration.instructions": [
+                    {
+                        "text": "This dev container includes shared libraries for NVIDIA CUDA pre-installed under `/usr/local/cuda`. It's only useful for dev containers that run on a host machine with an NVIDIA GPU. Within your dev container, use the `nvidia-smi` command to ensure that your GPU is available for CUDA. If the `nvidia-smi` command is not available, you may need to follow NVIDIA's instructions to install the NVIDIA Container Toolkit on your host machine."
+                    }
+                ]
+            }
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils"
+    ]
+}

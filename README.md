@@ -106,6 +106,25 @@ To initialize a new container with the host's kubeconfig, add a read-only stagin
 ]
 ```
 
+## NVIDIA CUDA
+
+Installs the CUDA runtime libraries from NVIDIA's RHEL 10 package repository, with optional cuDNN, NVTX, and the CUDA compiler toolchain. NVIDIA only publishes CUDA 13.0 and newer for RHEL 10, so `cudaVersion` accepts `13.0` and later. The Feature is only useful on a host with an NVIDIA GPU and the NVIDIA Container Toolkit.
+
+```jsonc
+{
+    "image": "registry.access.redhat.com/ubi10/ubi-minimal:latest",
+    "hostRequirements": { "gpu": "optional" },
+    "features": {
+        "ghcr.io/faangbait/dnf-features/nvidia-cuda:1": {
+            "cudaVersion": "13.5",
+            "installCudnn": true
+        }
+    }
+}
+```
+
+`installToolkit` installs the compiler, development libraries, and command-line tools but not the Nsight GUI packages, which the UBI repositories cannot satisfy. See the [Feature notes](src/nvidia-cuda/NOTES.md) for details.
+
 ## Releases
 
 After the `CI - Test Features` workflow succeeds on `main`, the release workflow compares each Feature's package files with its current `feature_<id>_<version>` tag. Changed Features receive an automatic patch-version bump, the bump is committed to `main`, and the collection is published. Changes to generated Feature `README.md` files alone do not cause a release.
