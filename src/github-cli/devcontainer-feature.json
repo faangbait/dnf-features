@@ -20,6 +20,9 @@
             "description": "Comma-separated list of GitHub CLI extensions to install (e.g. 'dlvhdr/gh-dash,github/gh-aw')."
         }
     },
+    "containerEnv": {
+        "GH_CONFIG_DIR": "/var/lib/dnf-features/github-cli"
+    },
     "mounts": [
         {
             "type": "volume",
