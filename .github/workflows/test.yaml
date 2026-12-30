@@ -32,6 +32,7 @@ jobs:
           - docker-outside-of-docker
           - faangbait-skills
           - gemini
+          - github-cli
           - grok
           - kubectl-helm-minikube
           - opencode
