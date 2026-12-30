@@ -1,6 +1,6 @@
 {
     "id": "github-cli",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "name": "GitHub CLI (RHEL)",
     "description": "Installs the GitHub CLI (gh) from its official release archives on RHEL-compatible images.",
     "documentationURL": "https://github.com/faangbait/dnf-features/tree/main/src/github-cli",
@@ -20,6 +20,14 @@
             "description": "Comma-separated list of GitHub CLI extensions to install (e.g. 'dlvhdr/gh-dash,github/gh-aw')."
         }
     },
+    "mounts": [
+        {
+            "type": "volume",
+            "source": "vsc-features-gh-config",
+            "target": "/var/lib/dnf-features/github-cli"
+        }
+    ],
+    "postCreateCommand": "/usr/local/lib/dnf-features/github-cli/postcreate.sh",
     "customizations": {
         "vscode": {
             "settings": {
