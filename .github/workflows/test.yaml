@@ -35,6 +35,7 @@ jobs:
           - github-cli
           - grok
           - kubectl-helm-minikube
+          - nvidia-cuda
           - opencode
           - terraform
           # RootlessKit mount propagation is denied by the AppArmor profile on
