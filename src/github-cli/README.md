@@ -1,3 +1,4 @@
+
 # GitHub CLI (RHEL) (github-cli)
 
 Installs the GitHub CLI (gh) from its official release archives on RHEL-compatible images.
