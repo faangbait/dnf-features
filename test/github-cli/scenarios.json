@@ -1,0 +1,30 @@
+{
+    "ubi10-dnf": {
+        "image": "registry.access.redhat.com/ubi10/ubi:latest",
+        "features": {
+            "github-cli": {}
+        }
+    },
+    "ubi10-microdnf": {
+        "image": "registry.access.redhat.com/ubi10/ubi-minimal:latest",
+        "features": {
+            "github-cli": {}
+        }
+    },
+    "ubi10-pinned": {
+        "image": "registry.access.redhat.com/ubi10/ubi-minimal:latest",
+        "features": {
+            "github-cli": {
+                "version": "2.101.0"
+            }
+        }
+    },
+    "ubi10-extensions": {
+        "image": "registry.access.redhat.com/ubi10/ubi-minimal:latest",
+        "features": {
+            "github-cli": {
+                "extensions": "dlvhdr/gh-dash"
+            }
+        }
+    }
+}
