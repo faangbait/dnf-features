@@ -32,7 +32,7 @@ RHEL-compatible images with `dnf` or `microdnf`, such as `registry.access.redhat
 
 ## Shared configuration
 
-`~/.config/gh` links to the `vsc-features-gh-config` volume. The volume is shared by every dev container on the host that uses this Feature, so you only need to run `gh auth login` once.
+`GH_CONFIG_DIR` is set to `/var/lib/dnf-features/github-cli`, where the `vsc-features-gh-config` volume is mounted. Shells that reset the environment, such as `su -` or `sudo`, do not see it and use `~/.config/gh` instead. The volume is shared by every dev container on the host that uses this Feature, so you only need to run `gh auth login` once.
 
 - Containers have no system keyring, so `gh` stores the token in plain text in this volume. Every container that mounts it can read and use that token.
 - On creation, a non-root remote user takes ownership of the volume (this needs `sudo`). Containers that share it should use the same UID.
