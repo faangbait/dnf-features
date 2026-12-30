@@ -141,6 +141,10 @@ Installs the CUDA runtime libraries from NVIDIA's RHEL 10 package repository, wi
 
 `installToolkit` installs the compiler, development libraries, and command-line tools but not the Nsight GUI packages, which the UBI repositories cannot satisfy. See the [Feature notes](src/nvidia-cuda/NOTES.md) for details.
 
+## Upstream versions
+
+A daily workflow (`upstream-versions.yaml`) checks the versions pinned in source: the Terraform tooling and CUDA defaults and the kubectl and GitHub CLI fallbacks. It keeps at most one open pull request per Feature, updating it when a newer version appears. Merging a pull request publishes a new patch version of the Feature. Tools installed as "latest" at build time are not tracked. Dependabot covers GitHub Actions and this repository's own dev container.
+
 ## Releases
 
 After the `CI - Test Features` workflow succeeds on `main`, the release workflow compares each Feature's package files with its current `feature_<id>_<version>` tag. Changed Features receive an automatic patch-version bump, the bump is committed to `main`, and the collection is published. Changes to generated Feature `README.md` files alone do not cause a release.

@@ -1,0 +1,12 @@
+# Dependabot covers only dependencies that are declared in a manifest. Versions
+# pinned in Feature source are tracked by .github/workflows/upstream-versions.yaml.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: "weekly"

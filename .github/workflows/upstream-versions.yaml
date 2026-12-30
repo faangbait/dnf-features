@@ -1,0 +1,25 @@
+name: "Check upstream versions"
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: upstream-versions
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Open pull requests for new upstream versions"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/open-upstream-prs.sh
