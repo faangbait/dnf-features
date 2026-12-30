@@ -152,6 +152,37 @@ install_extensions() {
     INSTALL_EXTENSIONS=false bash "${extensions_script}"
 }
 
+# "mounts" cannot refer to the remote user's home, so the config volume mounts at
+# a fixed path and ~/.config/gh links to it.
+link_config_volume() {
+    local config_dir=/var/lib/dnf-features/github-cli
+    local user="${_REMOTE_USER:-root}"
+    local user_home="${_REMOTE_USER_HOME:-/root}"
+    local gh_dir="${user_home}/.config/gh"
+    local group
+    group="$(id -g "${user}")"
+
+    # Created separately so that a new ~/.config does not stay owned by root.
+    if [ ! -d "${user_home}/.config" ]; then
+        install -d -o "${user}" -g "${group}" "${user_home}/.config"
+    fi
+    mkdir -p "${config_dir}"
+
+    # Keep any config the image already has; an empty volume is seeded from it.
+    if [ -d "${gh_dir}" ] && [ ! -L "${gh_dir}" ]; then
+        cp -a "${gh_dir}/." "${config_dir}/"
+        rm -rf "${gh_dir}"
+    fi
+    ln -sfn "${config_dir}" "${gh_dir}"
+
+    chown -R "${user}:${group}" "${config_dir}"
+    chown -h "${user}:${group}" "${gh_dir}"
+    chmod 0700 "${config_dir}"
+
+    install -D -m 0755 "${FEATURE_DIR}/scripts/postcreate.sh" \
+        /usr/local/lib/dnf-features/github-cli/postcreate.sh
+}
+
 if [ "${CLI_VERSION}" != "none" ]; then
     if ! is_latest_alias "${CLI_VERSION}"; then
         CLI_VERSION="$(require_full_version "${CLI_VERSION}")"
@@ -203,6 +234,9 @@ fi
 if [ -n "${EXTENSIONS}" ]; then
     install_extensions
 fi
+
+# After the extensions, which may write gh config of their own.
+link_config_volume
 
 if [ -n "${PACKAGE_MANAGER:-}" ]; then
     "${PACKAGE_MANAGER}" clean all >/dev/null 2>&1 || true

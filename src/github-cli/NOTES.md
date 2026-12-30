@@ -10,6 +10,13 @@ Unlike the upstream Feature, this one does not use the `apt` repository and has 
 
 RHEL-compatible images with `dnf` or `microdnf`, such as `registry.access.redhat.com/ubi10/ubi` and `registry.access.redhat.com/ubi10/ubi-minimal`.
 
+## Shared configuration
+
+`~/.config/gh` links to the `vsc-features-gh-config` volume. The volume is shared by every dev container on the host that uses this Feature, so you only need to run `gh auth login` once.
+
+- Containers have no system keyring, so `gh` stores the token in plain text in this volume. Every container that mounts it can read and use that token.
+- On creation, a non-root remote user takes ownership of the volume (this needs `sudo`). Containers that share it should use the same UID.
+
 ## Extensions
 
 If you set the `extensions` option, the Feature will install each comma-separated entry. Extensions are installed for the most appropriate non-root user (based on `USERNAME` / `_REMOTE_USER`), with a fallback to `root`.
