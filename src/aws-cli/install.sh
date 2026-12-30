@@ -107,14 +107,15 @@ install_redhat_packages() {
     if [ "${#missing_packages[@]}" -gt 0 ]; then
         echo "Packages to verify are installed: ${missing_packages[*]}"
         echo "Running ${install_cmd} install..."
+        
+        local flags=("--setopt=install_weak_deps=0" "--setopt=keepcache=1" "--nodocs")
+
         if [ "${install_cmd}" = "dnf" ]; then
-            "${install_cmd}" -y install --allowerasing "${missing_packages[@]}"
-        else
-            "${install_cmd}" -y install "${missing_packages[@]}"
+            flags+=("--allowerasing")
         fi
+
+        "${install_cmd}" -y install "${flags[@]}" "${missing_packages[@]}"
     fi
-
-
 }
 
 # Alpine Linux packages

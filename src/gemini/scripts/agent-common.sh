@@ -100,11 +100,13 @@ install_redhat_packages() {
     detect_package_manager
 
     log "Installing with ${_PACKAGE_MANAGER}: $*"
+
+    local flags=("--setopt=install_weak_deps=0" "--setopt=keepcache=1" "--nodocs")
     if [ "${_PACKAGE_MANAGER}" = "dnf" ]; then
-        dnf -y install --allowerasing "$@"
-    else
-        "${_PACKAGE_MANAGER}" -y install "$@"
+        flags+=("--allowerasing")
     fi
+
+    "${_PACKAGE_MANAGER}" -y install "${flags[@]}" "$@"
 }
 
 # Drops the package manager's metadata cache so it does not land in the
