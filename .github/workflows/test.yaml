@@ -13,7 +13,7 @@ jobs:
   prepare-release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -42,7 +42,7 @@ jobs:
           # GitHub-hosted runners. Do not weaken the Feature to accommodate CI;
           # run secure-containers end-to-end on a suitable self-hosted runner.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: "Install devcontainer CLI"
         run: npm install -g "@devcontainers/cli@${DEVCONTAINER_CLI_VERSION}"
@@ -60,7 +60,7 @@ jobs:
           - base-image: registry.access.redhat.com/ubi10/ubi-minimal:latest
             package-manager: microdnf
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: "Install secure-containers with ${{ matrix.package-manager }}"
         env:
