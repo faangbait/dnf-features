@@ -18,8 +18,10 @@
         }
     },
     "features": {
-        "ghcr.io/devcontainers/features/docker-in-docker:4": {}
+        "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
     },
     "remoteUser": "node",
-    "updateContentCommand": "npm install -g @devcontainers/cli"
+    "updateContentCommand": "npm install -g @devcontainers/cli",
+    "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash"
 }
