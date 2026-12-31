@@ -15,9 +15,9 @@ Installs Terraform, TFLint, and the Terraform MCP Server from their official rel
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| terraform | Terraform CLI version to install. | string | 1.15.8 |
-| tflint | TFLint version to install. | string | 0.64.0 |
-| mcpServer | Terraform MCP Server version to install. | string | 1.1.0 |
+| terraform | Terraform CLI version to install. | string | 1.17.3 |
+| tflint | TFLint version to install. | string | 0.66.0 |
+| mcpServer | Terraform MCP Server version to install. | string | 1.4.1 |
 
 
 
