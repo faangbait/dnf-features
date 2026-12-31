@@ -19,7 +19,7 @@ Installs kubectl, Helm, Calicoctl, and optionally Minikube from their official r
 | helm | Helm version to install. | string | latest |
 | minikube | Minikube version to install. | string | latest |
 | calicoctl | Calicoctl version to install. Match this to the Calico version running in the target cluster. | string | latest |
-| kubectlFallbackVersion | Fallback kubectl version used when the latest stable version cannot be fetched. | string | v1.35.1 |
+| kubectlFallbackVersion | Fallback kubectl version used when the latest stable version cannot be fetched. | string | v1.38.0 |
 
 ## Minikube runtime
 

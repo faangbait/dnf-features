@@ -46,7 +46,7 @@
         },
         "kubectlFallbackVersion": {
             "type": "string",
-            "default": "v1.35.1",
+            "default": "v1.38.0",
             "description": "Fallback kubectl version used when the latest stable version cannot be fetched."
         }
     },
